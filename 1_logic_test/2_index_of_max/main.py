@@ -20,4 +20,17 @@ output = list can not blank
 class Solution:
 
     def find_max_index(self, numbers: list) -> int | str:
-        pass
+        if len(numbers) == 0:
+            return "list can not blank"
+        
+        # จากที่ดูคือ list ไม่เรียงดังนั้นเราใช้ binary search ไม่ได้
+        # ดังนั้น logic ที่เราควรไปจะเป็น sequential search ธรรมดา
+        # O(n)
+
+        max = 0
+        rindex = 0
+        for index, num in enumerate(numbers):
+            if num > max:
+                max = num
+                rindex = index
+        return index
